@@ -1,0 +1,6 @@
+{
+  "name": "2027 봄 워크숍 참석 신청 관리",
+  "description": "2027 봄 워크숍 '함께 걷는 하루' 참석 신청 폼, 응답 시트 CSV 관리 및 Google Apps Script 생성기",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

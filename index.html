@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2027 봄 워크숍 '함께 걷는 하루' 참석 신청</title>
+    <meta
+      name="description"
+      content="2027 봄 워크숍 '함께 걷는 하루' 행사 안내, 오시는 곳, 준비물 체크리스트 및 참석 신청 페이지"
+    />
+    <meta property="og:title" content="2027 봄 워크숍 '함께 걷는 하루' 참석 신청" />
+    <meta
+      property="og:description"
+      content="2027년 4월 16일(금) 광교호수공원에서 진행되는 2027 봄 워크숍 안내 및 참석 신청"
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      :root {
+        --bg: #fef08a;
+        --surface: #fef9c3;
+        --surface-muted: #fde047;
+        --border: rgba(17, 17, 17, 0.2);
+        --border-strong: rgba(17, 17, 17, 0.42);
+        --text: #111111;
+        --text-secondary: #27272a;
+        --text-muted: #3f3f46;
+        --accent: #dc2626;
+        --accent-hover: #b91c1c;
+        --accent-soft: #fef2f2;
+        --accent-border: #fca5a5;
+        --warning-text: #991b1b;
+        --warning-bg: #fef2f2;
+        --warning-border: #fca5a5;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        color: var(--text);
+        background-color: var(--bg);
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-size: 1rem;
+        line-height: 1.6;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top Bar (3-zone contract) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background-color: rgba(254, 240, 138, 0.94);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        min-height: 60px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .brand {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+        word-break: keep-all;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-width: 0;
+      }
+
+      .nav-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 0;
+        border-bottom: 2px solid transparent;
+        transition: color 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        border-bottom-color: var(--border-strong);
+      }
+
+      main {
+        flex: 1;
+        padding: 40px 0 64px;
+      }
+
+      .sections {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      /* Surface Card (Single-level elevation) */
+      .card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 32px;
+        scroll-margin-top: 84px;
+      }
+
+      /* Hero */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        align-items: stretch;
+      }
+
+      .hero-grid > *,
+      .location-grid > *,
+      .contact-grid > *,
+      .summary-strip > *,
+      .checklist-grid > * {
+        min-width: 0;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--accent-hover);
+      }
+
+      .hero-title {
+        margin: 10px 0 0;
+        font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        text-wrap: balance;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .hero-desc {
+        margin: 16px 0 0;
+        max-width: 58ch;
+        font-size: 1rem;
+        color: var(--text-secondary);
+        word-break: keep-all;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        background-color: var(--accent);
+        color: #ffffff;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background-color: var(--surface);
+        color: var(--text);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--bg);
+        border-color: var(--text-muted);
+      }
+
+      /* Inline park trail visual */
+      .hero-visual {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background-color: #fffbeb;
+        padding: 20px;
+      }
+
+      .hero-visual svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .visual-caption {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      /* Summary Strip below hero */
+      .summary-strip {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .summary-item-label {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .summary-item-value {
+        margin: 4px 0 0;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Section Header */
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text);
+      }
+
+      .section-meta {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Location Section */
+      .location-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .info-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .info-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--surface-muted);
+      }
+
+      .info-row:first-child {
+        padding-top: 0;
+      }
+
+      .info-row:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .info-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .info-value {
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .map-panel {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background-color: var(--bg);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .map-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .map-coords {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .map-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .map-ctrl-btn {
+        min-height: 30px;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background-color: var(--surface);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .map-ctrl-btn:hover {
+        background-color: var(--surface-muted);
+        color: var(--text);
+      }
+
+      .map-ctrl-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--accent-hover);
+      }
+
+      .map-svg-wrap {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: var(--surface);
+      }
+
+      .map-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        cursor: crosshair;
+        user-select: none;
+      }
+
+      .map-waypoint {
+        cursor: pointer;
+        transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .map-waypoint:focus-visible {
+        outline: none;
+      }
+
+      .map-waypoint:focus-visible .wp-ring {
+        stroke: var(--text);
+        stroke-width: 2;
+      }
+
+      .map-readout {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      .map-readout strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .map-panel-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      /* Supplies Interactive Checklist */
+      .checklist-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .checklist-progress {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--accent-hover);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .reset-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: var(--surface);
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+
+      .reset-btn:hover:not(:disabled) {
+        background-color: var(--surface-muted);
+        color: var(--text);
+      }
+
+      .reset-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .checklist-grid {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .check-item-btn {
+        width: 100%;
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background-color: var(--surface);
+        color: var(--text);
+        text-align: left;
+        transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .check-item-btn:hover {
+        border-color: var(--border-strong);
+        background-color: var(--bg);
+      }
+
+      .check-item-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .check-item-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .check-box {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        border: 1.5px solid var(--border-strong);
+        background-color: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease, border-color 0.16s ease;
+      }
+
+      .check-item-btn[aria-pressed="true"] .check-box {
+        border-color: var(--accent);
+        background-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .check-box svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.14s ease, transform 0.14s ease;
+      }
+
+      .check-item-btn[aria-pressed="true"] .check-box svg {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .check-label {
+        font-size: 0.9375rem;
+        font-weight: 500;
+      }
+
+      .check-item-btn[aria-pressed="true"] .check-label {
+        color: var(--accent-hover);
+        text-decoration: line-through;
+      }
+
+      .check-state-text {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .check-item-btn[aria-pressed="true"] .check-state-text {
+        color: var(--accent-hover);
+      }
+
+      .notice-banner {
+        margin-top: 20px;
+        padding: 12px 16px;
+        border: 1px solid var(--warning-border);
+        border-radius: 8px;
+        background-color: var(--warning-bg);
+        color: var(--warning-text);
+        font-size: 0.8125rem;
+        font-weight: 500;
+      }
+
+      /* Contact Section (Bottom) */
+      .contact-grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        background-color: var(--surface);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 40;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background-color: var(--text);
+        color: #ffffff;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 900px) {
+        .header-inner {
+          gap: 16px;
+        }
+
+        .nav-links {
+          gap: 16px;
+        }
+
+        .hero-grid,
+        .location-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 0 16px;
+        }
+
+        main {
+          padding: 20px 0 44px;
+        }
+
+        .sections {
+          gap: 20px;
+        }
+
+        .header-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+          min-height: 0;
+          padding-top: 10px;
+          padding-bottom: 6px;
+        }
+
+        .brand {
+          font-size: 0.9375rem;
+          line-height: 1.3;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: flex-start;
+          flex-wrap: wrap;
+          gap: 6px 14px;
+        }
+
+        .nav-link {
+          font-size: 0.875rem;
+          padding: 4px 0;
+        }
+
+        .card {
+          padding: 20px 16px;
+          scroll-margin-top: 84px;
+        }
+
+        .hero-title {
+          font-size: 1.5rem;
+          line-height: 1.32;
+          text-wrap: wrap;
+        }
+
+        .hero-desc,
+        .info-value,
+        .summary-item-value,
+        .check-label,
+        .notice-banner,
+        .map-readout {
+          font-size: 1rem;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .btn-primary,
+        .btn-secondary,
+        .reset-btn,
+        .map-ctrl-btn {
+          width: 100%;
+          min-height: 44px;
+          font-size: 1rem;
+          justify-content: center;
+        }
+
+        .checklist-toolbar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .map-toolbar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .map-controls {
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          gap: 8px;
+        }
+
+        .map-readout,
+        .map-panel-meta,
+        .visual-caption,
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+
+        .checklist-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-strip {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#overview" class="brand">함께 걷는 하루</a>
+
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a href="#overview" class="nav-link">행사 안내</a>
+          <a href="#location" class="nav-link">오시는 곳</a>
+          <a href="#supplies" class="nav-link">준비물</a>
+          <a href="#contact" class="nav-link">문의</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container sections">
+        <!-- 첫 화면 (행사 안내) -->
+        <section id="overview" class="card" aria-labelledby="hero-title">
+          <div class="hero-grid">
+            <div>
+              <p class="kicker">2027 봄 워크숍 · 2027년 4월 16일(금)</p>
+              <h1 id="hero-title" class="hero-title">
+                2027 봄 워크숍 <span style="white-space: nowrap;">'함께 걷는 하루'</span>
+              </h1>
+              <p class="hero-desc">
+                봄바람이 부는 광교호수공원 산책길을 함께 걸으며 부서 간 소통을 나누는 하루입니다.
+                행사 일시와 오시는 곳, 준비물 체크 목록을 확인한 뒤 마감일 전까지 참석 신청을 완료해 주세요.
+              </p>
+
+              <div class="hero-actions">
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfWMyyPOBTOaut9zLUQglHSxDNI6GaiccpR2rUmDDYkuEWdHQ/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  <span>참석 신청하기</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#supplies" class="btn-secondary">준비물 확인하기</a>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="광교호수공원 걷기 코스 도식">
+              <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="호수 산책로 일러스트">
+                <rect width="360" height="190" rx="8" fill="#FFFBEB" />
+                <path
+                  d="M28 118C74 96 116 144 176 124C226 108 264 78 332 94"
+                  stroke="#111111"
+                  stroke-opacity="0.18"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M28 118C74 96 116 144 176 124C226 108 264 78 332 94"
+                  stroke="#DC2626"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-dasharray="7 7"
+                />
+                <path
+                  d="M52 152C112 138 168 164 236 148C278 138 308 130 338 136V176H22V156C32 154 42 154 52 152Z"
+                  fill="#FDE047"
+                  fill-opacity="0.55"
+                />
+                <circle cx="54" cy="64" r="18" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
+                <circle cx="94" cy="52" r="22" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
+                <circle cx="292" cy="52" r="20" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
+                <circle cx="62" cy="111" r="6" fill="#DC2626" />
+                <circle cx="176" cy="124" r="6" fill="#111111" />
+                <circle cx="298" cy="89" r="6" fill="#DC2626" />
+              </svg>
+              <div class="visual-caption">
+                <span>장소: 광교호수공원</span>
+                <span>09:30 ~ 16:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div>
+              <p class="summary-item-label">일시</p>
+              <p class="summary-item-value">2027년 4월 16일(금) 09:30~16:00</p>
+            </div>
+            <div>
+              <p class="summary-item-label">장소</p>
+              <p class="summary-item-value">광교호수공원</p>
+            </div>
+            <div>
+              <p class="summary-item-label">신청 마감</p>
+              <p class="summary-item-value">4월 2일(금)</p>
+            </div>
+            <div>
+              <p class="summary-item-label">문의</p>
+              <p class="summary-item-value">경영지원팀 (연락처 미정)</p>
+            </div>
+          </div>
+
+          <div class="notice-banner" role="note">
+            실습용 폼입니다. 실제 개인정보를 적지 마세요.
+          </div>
+        </section>
+
+        <!-- 오시는 곳 -->
+        <section id="location" class="card" aria-labelledby="location-title">
+          <div class="section-head">
+            <h2 id="location-title" class="section-title">오시는 곳</h2>
+            <span class="section-meta">광교호수공원 일대</span>
+          </div>
+
+          <div class="location-grid">
+            <ul class="info-list">
+              <li class="info-row">
+                <span class="info-label">행사 장소</span>
+                <span class="info-value">광교호수공원 (점심 장소: 미정)</span>
+              </li>
+              <li class="info-row">
+                <span class="info-label">일시 및 집결</span>
+                <span class="info-value">2027년 4월 16일(금) 09:30 집결 · 16:00 종료</span>
+              </li>
+              <li class="info-row">
+                <span class="info-label">이동 안내</span>
+                <span class="info-value">
+                  신분당선 광교중앙역 하차 후 도보 또는 공원 순환 버스 이용이 편리합니다.
+                </span>
+              </li>
+            </ul>
+
+            <div class="map-panel">
+              <div class="map-toolbar">
+                <span id="map-cursor-coords" class="map-coords">좌표: (118, 174)</span>
+                <div class="map-controls">
+                  <button
+                    type="button"
+                    id="map-zoom-btn"
+                    class="map-ctrl-btn"
+                    aria-pressed="false"
+                  >
+                    출발점 확대
+                  </button>
+                  <button
+                    type="button"
+                    id="map-reset-btn"
+                    class="map-ctrl-btn"
+                  >
+                    출발점 선택
+                  </button>
+                </div>
+              </div>
+
+              <div class="map-svg-wrap">
+                <svg
+                  id="lake-coordinate-map"
+                  class="map-svg"
+                  viewBox="0 0 480 280"
+                  role="img"
+                  aria-label="광교호수공원 SVG 좌표 안내도 - 출발점 (118, 174)"
+                >
+                  <defs>
+                    <pattern id="coord-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17, 17, 17, 0.08)" stroke-width="1" />
+                    </pattern>
+                  </defs>
+
+                  <!-- Coordinate Background & Grid -->
+                  <rect width="480" height="280" fill="#FFFBEB" />
+                  <rect x="24" y="16" width="436" height="240" fill="url(#coord-grid)" stroke="rgba(17, 17, 17, 0.22)" stroke-width="1" />
+
+                  <!-- Axis Coordinate Labels -->
+                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#3F3F46">
+                    <text x="26" y="268">0</text>
+                    <text x="140" y="268">120</text>
+                    <text x="260" y="268">240</text>
+                    <text x="380" y="268">360</text>
+                    <text x="442" y="268">480</text>
+                    <text x="6" y="24">0</text>
+                    <text x="6" y="140">140</text>
+                    <text x="6" y="254">280</text>
+                  </g>
+
+                  <!-- Park Green Zone -->
+                  <path
+                    d="M36 220 C52 140, 120 42, 240 36 C360 30, 434 92, 444 176 C450 226, 392 246, 310 242 C210 238, 118 248, 36 220 Z"
+                    fill="#FEF08A"
+                    fill-opacity="0.55"
+                    stroke="rgba(17, 17, 17, 0.2)"
+                    stroke-width="1.5"
+                  />
+
+                  <!-- Lake Body (광교호수) -->
+                  <path
+                    d="M124 148 C144 96, 212 72, 286 78 C354 84, 396 122, 386 164 C376 202, 318 214, 246 204 C178 194, 110 186, 124 148 Z"
+                    fill="#E0F2FE"
+                    stroke="#0284C7"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x="252"
+                    y="146"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#0369A1"
+                  >
+                    광교호수
+                  </text>
+
+                  <!-- Walking Trail Loop -->
+                  <path
+                    d="M64 224 L118 174 C132 108, 198 62, 256 64 C346 66, 408 112, 396 168 C384 216, 306 228, 224 216 C168 208, 134 198, 118 174"
+                    fill="none"
+                    stroke="#DC2626"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-dasharray="5 5"
+                  />
+
+                  <!-- Active Coordinate Crosshair -->
+                  <g id="map-crosshair" pointer-events="none">
+                    <line id="crosshair-v" x1="118" y1="16" x2="118" y2="256" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
+                    <line id="crosshair-h" x1="24" y1="174" x2="460" y2="174" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
+                  </g>
+
+                  <!-- Waypoint 4: Entrance -->
+                  <g
+                    class="map-waypoint"
+                    tabindex="0"
+                    role="button"
+                    data-wp-id="gate"
+                    data-x="64"
+                    data-y="224"
+                    data-title="공원 남측 입구"
+                    data-detail="광교중앙역 방면 도보 진입 지점"
+                    aria-label="공원 남측 입구 좌표 64, 224"
+                  >
+                    <circle class="wp-ring" cx="64" cy="224" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                    <circle cx="64" cy="224" r="4" fill="#111111" />
+                    <text x="78" y="228" font-size="10" font-weight="600" fill="#111111">공원 입구</text>
+                  </g>
+
+                  <!-- Waypoint 1: Starting Point at the Lake -->
+                  <g
+                    class="map-waypoint"
+                    tabindex="0"
+                    role="button"
+                    data-wp-id="start"
+                    data-x="118"
+                    data-y="174"
+                    data-title="집결 · 출발점 (호수 서편)"
+                    data-detail="09:30 집결 후 산책 코스 출발 위치"
+                    aria-label="집결 출발점 좌표 118, 174"
+                  >
+                    <circle class="wp-ring" cx="118" cy="174" r="13" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+                    <circle cx="118" cy="174" r="5.5" fill="#DC2626" />
+                    <text x="118" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">출발점</text>
+                  </g>
+
+                  <!-- Waypoint 2: North Trail -->
+                  <g
+                    class="map-waypoint"
+                    tabindex="0"
+                    role="button"
+                    data-wp-id="north"
+                    data-x="256"
+                    data-y="64"
+                    data-title="호수 북측 산책길"
+                    data-detail="완만한 수변 데크 및 휴식 구간"
+                    aria-label="호수 북측 산책길 좌표 256, 64"
+                  >
+                    <circle class="wp-ring" cx="256" cy="64" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                    <circle cx="256" cy="64" r="4" fill="#111111" />
+                    <text x="270" y="68" font-size="10" font-weight="600" fill="#111111">수변 데크</text>
+                  </g>
+
+                  <!-- Waypoint 3: East Deck -->
+                  <g
+                    class="map-waypoint"
+                    tabindex="0"
+                    role="button"
+                    data-wp-id="east"
+                    data-x="396"
+                    data-y="168"
+                    data-title="동측 전망 구간"
+                    data-detail="호수 전경 조망 및 반환 코스"
+                    aria-label="동측 전망 구간 좌표 396, 168"
+                  >
+                    <circle class="wp-ring" cx="396" cy="168" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                    <circle cx="396" cy="168" r="4" fill="#111111" />
+                    <text x="382" y="172" text-anchor="end" font-size="10" font-weight="600" fill="#111111">전망 구간</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="map-readout">
+                <div>
+                  <strong id="map-selected-title">집결 · 출발점 (호수 서편)</strong>
+                  <span id="map-selected-detail"> · 09:30 집결 후 산책 코스 출발 위치</span>
+                </div>
+                <span id="map-selected-coords" class="map-coords">(118, 174)</span>
+              </div>
+
+              <div class="map-panel-meta">
+                <span>경기도 수원시 영통구 광교호수로 57 일원</span>
+                <span>지점을 눌러 좌표와 안내를 확인할 수 있습니다</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 추가 영역 1: 챙겨 오세요 -->
+        <section id="supplies" class="card" aria-labelledby="supplies-title">
+          <div class="section-head">
+            <h2 id="supplies-title" class="section-title">챙겨 오세요</h2>
+            <span class="section-meta">항목을 눌러 준비 여부를 표시할 수 있습니다</span>
+          </div>
+
+          <div class="checklist-toolbar">
+            <span id="checklist-progress" class="checklist-progress">0 / 4 준비 완료</span>
+            <button
+              type="button"
+              id="reset-checklist"
+              class="reset-btn"
+              disabled
+            >
+              선택 초기화
+            </button>
+          </div>
+
+          <ul id="checklist-grid" class="checklist-grid">
+            <li>
+              <button
+                type="button"
+                class="check-item-btn"
+                data-item-id="shoes"
+                aria-pressed="false"
+              >
+                <span class="check-item-left">
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="check-label">편한 운동화</span>
+                </span>
+                <span class="check-state-text">미체크</span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                class="check-item-btn"
+                data-item-id="bottle"
+                aria-pressed="false"
+              >
+                <span class="check-item-left">
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="check-label">개인 물병</span>
+                </span>
+                <span class="check-state-text">미체크</span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                class="check-item-btn"
+                data-item-id="jacket"
+                aria-pressed="false"
+              >
+                <span class="check-item-left">
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="check-label">가벼운 겉옷</span>
+                </span>
+                <span class="check-state-text">미체크</span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                class="check-item-btn"
+                data-item-id="badge"
+                aria-pressed="false"
+              >
+                <span class="check-item-left">
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="check-label">사원증</span>
+                </span>
+                <span class="check-state-text">미체크</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 기존 문의 영역 (맨 아래 유지) -->
+        <section id="contact" class="card" aria-labelledby="contact-title">
+          <div class="section-head">
+            <h2 id="contact-title" class="section-title">문의</h2>
+            <span class="section-meta">행사 운영 담당</span>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <p class="info-label">담당 부서</p>
+              <p class="info-value" style="margin: 6px 0 0;">경영지원팀 (연락처 미정)</p>
+            </div>
+            <div>
+              <p class="info-label">안내 사항</p>
+              <p class="info-value" style="margin: 6px 0 0;">
+                참석 여부 변경이나 별도 전달사항이 있는 경우 신청 폼의 마지막 항목에 남겨 주세요.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>2027 봄 워크숍 '함께 걷는 하루'</span>
+        <span>경영지원팀 (연락처 미정)</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'spring_workshop_2027_supplies_v1';
+
+        var buttons = Array.prototype.slice.call(
+          document.querySelectorAll('.check-item-btn')
+        );
+        var progressEl = document.getElementById('checklist-progress');
+        var resetBtn = document.getElementById('reset-checklist');
+        var toastEl = document.getElementById('toast');
+        var toastTimer = null;
+
+        function showToast(message) {
+          if (!toastEl) return;
+          toastEl.textContent = message;
+          toastEl.classList.add('visible');
+          if (toastTimer) {
+            window.clearTimeout(toastTimer);
+          }
+          toastTimer = window.setTimeout(function () {
+            toastEl.classList.remove('visible');
+          }, 2400);
+        }
+
+        function loadCheckedState() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return {};
+            var parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+          } catch (e) {
+            return {};
+          }
+        }
+
+        function saveCheckedState(state) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            // file:// 환경 등에서 저장소가 제한되면 메모리 상태로만 동작합니다.
+          }
+        }
+
+        var checkedState = loadCheckedState();
+
+        function renderChecklist() {
+          var checkedCount = 0;
+
+          buttons.forEach(function (btn) {
+            var id = btn.getAttribute('data-item-id');
+            var isChecked = Boolean(id && checkedState[id]);
+            btn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+
+            var stateText = btn.querySelector('.check-state-text');
+            if (stateText) {
+              stateText.textContent = isChecked ? '준비 완료' : '미체크';
+            }
+
+            if (isChecked) {
+              checkedCount += 1;
+            }
+          });
+
+          if (progressEl) {
+            progressEl.textContent =
+              checkedCount + ' / ' + buttons.length + ' 준비 완료';
+          }
+
+          if (resetBtn) {
+            resetBtn.disabled = checkedCount === 0;
+          }
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-item-id');
+            if (!id) return;
+            checkedState[id] = !checkedState[id];
+            saveCheckedState(checkedState);
+            renderChecklist();
+          });
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            checkedState = {};
+            saveCheckedState(checkedState);
+            renderChecklist();
+            showToast('준비물 체크 목록을 초기화했습니다.');
+          });
+        }
+
+        renderChecklist();
+
+        // Interactive SVG Coordinate Map
+        var mapSvg = document.getElementById('lake-coordinate-map');
+        var cursorCoordsEl = document.getElementById('map-cursor-coords');
+        var selectedTitleEl = document.getElementById('map-selected-title');
+        var selectedDetailEl = document.getElementById('map-selected-detail');
+        var selectedCoordsEl = document.getElementById('map-selected-coords');
+        var crosshairV = document.getElementById('crosshair-v');
+        var crosshairH = document.getElementById('crosshair-h');
+        var zoomBtn = document.getElementById('map-zoom-btn');
+        var mapResetBtn = document.getElementById('map-reset-btn');
+        var waypoints = Array.prototype.slice.call(
+          document.querySelectorAll('.map-waypoint')
+        );
+        var isZoomed = false;
+
+        function selectWaypoint(wp) {
+          if (!wp) return;
+          var x = wp.getAttribute('data-x');
+          var y = wp.getAttribute('data-y');
+          var title = wp.getAttribute('data-title');
+          var detail = wp.getAttribute('data-detail');
+
+          waypoints.forEach(function (item) {
+            var ring = item.querySelector('.wp-ring');
+            if (!ring) return;
+            var isSelected = item === wp;
+            var isStart = item.getAttribute('data-wp-id') === 'start';
+            if (isSelected) {
+              ring.setAttribute('stroke', '#DC2626');
+              ring.setAttribute('stroke-width', '2.5');
+              ring.setAttribute('fill', '#FEE2E2');
+            } else {
+              ring.setAttribute('stroke', isStart ? '#DC2626' : '#111111');
+              ring.setAttribute('stroke-width', '1.5');
+              ring.setAttribute('fill', isStart ? '#FEF2F2' : '#FFFBEB');
+            }
+          });
+
+          if (crosshairV && x) {
+            crosshairV.setAttribute('x1', x);
+            crosshairV.setAttribute('x2', x);
+          }
+          if (crosshairH && y) {
+            crosshairH.setAttribute('y1', y);
+            crosshairH.setAttribute('y2', y);
+          }
+          if (selectedTitleEl && title) {
+            selectedTitleEl.textContent = title;
+          }
+          if (selectedDetailEl && detail) {
+            selectedDetailEl.textContent = ' · ' + detail;
+          }
+          if (selectedCoordsEl && x && y) {
+            selectedCoordsEl.textContent = '(' + x + ', ' + y + ')';
+          }
+          if (cursorCoordsEl && x && y) {
+            cursorCoordsEl.textContent = '좌표: (' + x + ', ' + y + ')';
+          }
+        }
+
+        waypoints.forEach(function (wp) {
+          wp.addEventListener('click', function () {
+            selectWaypoint(wp);
+          });
+          wp.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectWaypoint(wp);
+            }
+          });
+        });
+
+        if (mapSvg && cursorCoordsEl) {
+          mapSvg.addEventListener('mousemove', function (event) {
+            var rect = mapSvg.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var viewBoxParts = (mapSvg.getAttribute('viewBox') || '0 0 480 280')
+              .split(' ')
+              .map(Number);
+            var vx = viewBoxParts[0];
+            var vy = viewBoxParts[1];
+            var vw = viewBoxParts[2];
+            var vh = viewBoxParts[3];
+            var svgX = Math.round(
+              vx + ((event.clientX - rect.left) / rect.width) * vw
+            );
+            var svgY = Math.round(
+              vy + ((event.clientY - rect.top) / rect.height) * vh
+            );
+            cursorCoordsEl.textContent = '좌표: (' + svgX + ', ' + svgY + ')';
+          });
+        }
+
+        if (zoomBtn && mapSvg) {
+          zoomBtn.addEventListener('click', function () {
+            isZoomed = !isZoomed;
+            zoomBtn.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
+            zoomBtn.textContent = isZoomed ? '전체 보기' : '출발점 확대';
+            mapSvg.setAttribute(
+              'viewBox',
+              isZoomed ? '24 72 280 164' : '0 0 480 280'
+            );
+          });
+        }
+
+        if (mapResetBtn) {
+          mapResetBtn.addEventListener('click', function () {
+            var startWp = document.querySelector('[data-wp-id="start"]');
+            if (startWp) {
+              selectWaypoint(startWp);
+            }
+            if (isZoomed && zoomBtn && mapSvg) {
+              isZoomed = false;
+              zoomBtn.setAttribute('aria-pressed', 'false');
+              zoomBtn.textContent = '출발점 확대';
+              mapSvg.setAttribute('viewBox', '0 0 480 280');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
