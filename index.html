@@ -150,7 +150,7 @@
       /* Surface Card (Single-level elevation) */
       .card {
         background-color: var(--surface);
-        border: 1px solid var(--border);
+        border: 1.5px solid var(--text);
         border-radius: 12px;
         padding: 32px;
         scroll-margin-top: 84px;
@@ -252,32 +252,88 @@
         border-color: var(--text-muted);
       }
 
-      /* Inline park trail visual */
+      /* Hero Park Photo Visual */
       .hero-visual {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        border: 1px solid var(--border);
+        border: 1.5px solid var(--text);
         border-radius: 10px;
         background-color: #fffbeb;
-        padding: 20px;
+        padding: 14px;
       }
 
-      .hero-visual svg {
+      .hero-photo-frame {
+        position: relative;
         width: 100%;
-        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 200px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: #fffbeb;
+      }
+
+      .hero-photo-frame img {
         display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-photo-frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .hero-photo-badge {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background-color: rgba(17, 17, 17, 0.82);
+        color: #fef08a;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .hero-photo-next {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        min-height: 30px;
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 6px;
+        background-color: rgba(17, 17, 17, 0.78);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .hero-photo-next:hover {
+        background-color: var(--accent);
       }
 
       .visual-caption {
         margin-top: 12px;
-        padding-top: 12px;
+        padding-top: 10px;
         border-top: 1px solid var(--border);
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
-        gap: 12px;
+        align-items: center;
+        gap: 8px 12px;
         font-size: 0.8125rem;
         color: var(--text-secondary);
+      }
+
+      .visual-caption a {
+        text-decoration: underline;
+        color: var(--text);
+        font-weight: 500;
       }
 
       /* Summary Strip below hero */
@@ -392,6 +448,12 @@
         gap: 8px;
       }
 
+      .map-view-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
       .map-coords {
         font-family: var(--font-mono);
         font-size: 0.75rem;
@@ -401,12 +463,17 @@
 
       .map-controls {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 6px;
       }
 
       .map-ctrl-btn {
-        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 32px;
         padding: 4px 10px;
         border: 1px solid var(--border);
         border-radius: 6px;
@@ -427,6 +494,39 @@
         border-color: var(--accent);
         background-color: var(--accent-soft);
         color: var(--accent-hover);
+        font-weight: 600;
+      }
+
+      .google-map-canvas {
+        width: 100%;
+        height: 300px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: #fffbeb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .google-map-iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .google-map-status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        background-color: #fffbeb;
       }
 
       .map-svg-wrap {
@@ -484,6 +584,29 @@
         gap: 8px;
         font-size: 0.75rem;
         color: var(--text-muted);
+      }
+
+      .quota-banner {
+        display: none;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: #fffbeb;
+        border-bottom: 1px solid #fde68a;
+        color: #78350f;
+        padding: 10px 16px;
+        font-size: 0.8125rem;
+        text-align: center;
+      }
+
+      .quota-banner.visible {
+        display: block;
+      }
+
+      .quota-banner a {
+        text-decoration: underline;
+        font-weight: 600;
+        color: #451a03;
       }
 
       /* Supplies Interactive Checklist */
@@ -788,11 +911,16 @@
           gap: 10px;
         }
 
+        .map-view-tabs,
         .map-controls {
           flex-direction: column;
           align-items: stretch;
           width: 100%;
           gap: 8px;
+        }
+
+        .google-map-canvas {
+          height: 260px;
         }
 
         .map-readout,
@@ -828,6 +956,20 @@
     </style>
   </head>
   <body>
+    <div id="gmp-quota-banner" class="quota-banner" role="alert">
+      <span>
+        Google Maps Platform quota reached. If you are the app owner, visit
+        <a
+          href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          maps developer site
+        </a>
+        for instructions to update your account.
+      </span>
+    </div>
+
     <header class="site-header">
       <div class="container header-inner">
         <a href="#overview" class="brand">함께 걷는 하루</a>
@@ -852,8 +994,8 @@
                 2027 봄 워크숍 <span style="white-space: nowrap;">'함께 걷는 하루'</span>
               </h1>
               <p class="hero-desc">
-                봄바람이 부는 광교호수공원 산책길을 함께 걸으며 부서 간 소통을 나누는 하루입니다.
-                행사 일시와 오시는 곳, 준비물 체크 목록을 확인한 뒤 마감일 전까지 참석 신청을 완료해 주세요.
+                호수공원 인근 카페에서 만나 인사를 나눈 뒤, 봄바람이 부는 광교호수공원 산책길을 함께 걸으며 부서 간 소통을 나누는 하루입니다.
+                오시는 곳과 준비물 체크 목록을 확인한 뒤 마감일 전까지 참석 신청을 완료해 주세요.
               </p>
 
               <div class="hero-actions">
@@ -873,38 +1015,39 @@
               </div>
             </div>
 
-            <div class="hero-visual" aria-label="광교호수공원 걷기 코스 도식">
-              <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="호수 산책로 일러스트">
-                <rect width="360" height="190" rx="8" fill="#FFFBEB" />
-                <path
-                  d="M28 118C74 96 116 144 176 124C226 108 264 78 332 94"
-                  stroke="#111111"
-                  stroke-opacity="0.18"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M28 118C74 96 116 144 176 124C226 108 264 78 332 94"
-                  stroke="#DC2626"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-dasharray="7 7"
-                />
-                <path
-                  d="M52 152C112 138 168 164 236 148C278 138 308 130 338 136V176H22V156C32 154 42 154 52 152Z"
-                  fill="#FDE047"
-                  fill-opacity="0.55"
-                />
-                <circle cx="54" cy="64" r="18" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
-                <circle cx="94" cy="52" r="22" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
-                <circle cx="292" cy="52" r="20" fill="#FEF08A" stroke="#111111" stroke-opacity="0.25" />
-                <circle cx="62" cy="111" r="6" fill="#DC2626" />
-                <circle cx="176" cy="124" r="6" fill="#111111" />
-                <circle cx="298" cy="89" r="6" fill="#DC2626" />
-              </svg>
+            <div class="hero-visual" aria-label="광교호수공원 실물 사진 및 코스 안내">
+              <div id="hero-photo-frame" class="hero-photo-frame">
+                <svg viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="광교호수공원 아침 산책로 안내 일러스트">
+                  <rect width="360" height="132" fill="#E0F2FE" />
+                  <rect y="132" width="360" height="93" fill="#DCFCE7" />
+                  <circle cx="294" cy="48" r="22" fill="#FDE047" stroke="#F59E0B" stroke-width="2" />
+                  <path
+                    d="M0 132 C84 118, 178 144, 268 124 C312 114, 338 118, 360 124 V168 H0 Z"
+                    fill="#BAE6FD"
+                  />
+                  <path
+                    d="M24 186 C96 164, 174 198, 256 174 C296 162, 324 156, 344 162"
+                    stroke="#111111"
+                    stroke-opacity="0.2"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M24 186 C96 164, 174 198, 256 174 C296 162, 324 156, 344 162"
+                    stroke="#DC2626"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="7 7"
+                  />
+                  <circle cx="56" cy="179" r="6" fill="#DC2626" />
+                  <circle cx="182" cy="184" r="6" fill="#111111" />
+                  <circle cx="308" cy="161" r="6" fill="#DC2626" />
+                </svg>
+                <span class="hero-photo-badge">광교호수공원</span>
+              </div>
               <div class="visual-caption">
-                <span>장소: 광교호수공원</span>
-                <span>09:30 ~ 16:00</span>
+                <span>모임: 호수공원 인근 카페 · 걷기: 광교호수공원</span>
+                <span id="hero-photo-attribution">09:30 ~ 16:00</span>
               </div>
             </div>
           </div>
@@ -915,16 +1058,16 @@
               <p class="summary-item-value">2027년 4월 16일(금) 09:30~16:00</p>
             </div>
             <div>
-              <p class="summary-item-label">장소</p>
+              <p class="summary-item-label">만나는 장소</p>
+              <p class="summary-item-value">호수공원 인근 카페</p>
+            </div>
+            <div>
+              <p class="summary-item-label">걷는 곳</p>
               <p class="summary-item-value">광교호수공원</p>
             </div>
             <div>
               <p class="summary-item-label">신청 마감</p>
               <p class="summary-item-value">4월 2일(금)</p>
-            </div>
-            <div>
-              <p class="summary-item-label">문의</p>
-              <p class="summary-item-value">경영지원팀 (연락처 미정)</p>
             </div>
           </div>
 
@@ -937,203 +1080,255 @@
         <section id="location" class="card" aria-labelledby="location-title">
           <div class="section-head">
             <h2 id="location-title" class="section-title">오시는 곳</h2>
-            <span class="section-meta">광교호수공원 일대</span>
+            <span class="section-meta">만남: 호수공원 인근 카페 · 코스: 광교호수공원</span>
           </div>
 
           <div class="location-grid">
             <ul class="info-list">
               <li class="info-row">
-                <span class="info-label">행사 장소</span>
-                <span class="info-value">광교호수공원 (점심 장소: 미정)</span>
+                <span class="info-label">만나는 장소 (09:30 집결)</span>
+                <span class="info-value">호수공원 인근 카페 (세부 매장 추후 안내)</span>
               </li>
               <li class="info-row">
-                <span class="info-label">일시 및 집결</span>
-                <span class="info-value">2027년 4월 16일(금) 09:30 집결 · 16:00 종료</span>
+                <span class="info-label">걷는 곳 (행사 장소)</span>
+                <span class="info-value">광교호수공원 산책로 (점심 장소: 미정)</span>
               </li>
               <li class="info-row">
-                <span class="info-label">이동 안내</span>
+                <span class="info-label">일정 및 이동 안내</span>
                 <span class="info-value">
-                  신분당선 광교중앙역 하차 후 도보 또는 공원 순환 버스 이용이 편리합니다.
+                  2027년 4월 16일(금) 09:30~16:00 · 신분당선 광교중앙역 하차 후 도보 또는 공원 순환 버스 이용
                 </span>
               </li>
             </ul>
 
             <div class="map-panel">
               <div class="map-toolbar">
-                <span id="map-cursor-coords" class="map-coords">좌표: (118, 174)</span>
-                <div class="map-controls">
+                <div class="map-view-tabs" role="group" aria-label="지도 보기 전환">
                   <button
                     type="button"
-                    id="map-zoom-btn"
+                    id="tab-google-map"
+                    class="map-ctrl-btn"
+                    aria-pressed="true"
+                  >
+                    구글 지도
+                  </button>
+                  <button
+                    type="button"
+                    id="tab-svg-map"
                     class="map-ctrl-btn"
                     aria-pressed="false"
                   >
-                    출발점 확대
+                    코스 좌표도
                   </button>
-                  <button
-                    type="button"
-                    id="map-reset-btn"
+                </div>
+
+                <div class="map-controls">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=%EA%B4%91%EA%B5%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="map-ctrl-btn"
                   >
-                    출발점 선택
-                  </button>
+                    <span>구글 지도에서 열기</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
 
-              <div class="map-svg-wrap">
-                <svg
-                  id="lake-coordinate-map"
-                  class="map-svg"
-                  viewBox="0 0 480 280"
-                  role="img"
-                  aria-label="광교호수공원 SVG 좌표 안내도 - 출발점 (118, 174)"
-                >
-                  <defs>
-                    <pattern id="coord-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17, 17, 17, 0.08)" stroke-width="1" />
-                    </pattern>
-                  </defs>
+              <!-- View 1: Google Maps -->
+              <div id="map-view-google">
+                <div id="google-map-canvas" class="google-map-canvas">
+                  <div id="google-map-status" class="google-map-status">
+                    <span>광교호수공원 지도를 불러오는 중입니다...</span>
+                  </div>
+                </div>
 
-                  <!-- Coordinate Background & Grid -->
-                  <rect width="480" height="280" fill="#FFFBEB" />
-                  <rect x="24" y="16" width="436" height="240" fill="url(#coord-grid)" stroke="rgba(17, 17, 17, 0.22)" stroke-width="1" />
-
-                  <!-- Axis Coordinate Labels -->
-                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#3F3F46">
-                    <text x="26" y="268">0</text>
-                    <text x="140" y="268">120</text>
-                    <text x="260" y="268">240</text>
-                    <text x="380" y="268">360</text>
-                    <text x="442" y="268">480</text>
-                    <text x="6" y="24">0</text>
-                    <text x="6" y="140">140</text>
-                    <text x="6" y="254">280</text>
-                  </g>
-
-                  <!-- Park Green Zone -->
-                  <path
-                    d="M36 220 C52 140, 120 42, 240 36 C360 30, 434 92, 444 176 C450 226, 392 246, 310 242 C210 238, 118 248, 36 220 Z"
-                    fill="#FEF08A"
-                    fill-opacity="0.55"
-                    stroke="rgba(17, 17, 17, 0.2)"
-                    stroke-width="1.5"
-                  />
-
-                  <!-- Lake Body (광교호수) -->
-                  <path
-                    d="M124 148 C144 96, 212 72, 286 78 C354 84, 396 122, 386 164 C376 202, 318 214, 246 204 C178 194, 110 186, 124 148 Z"
-                    fill="#E0F2FE"
-                    stroke="#0284C7"
-                    stroke-width="1.5"
-                  />
-                  <text
-                    x="252"
-                    y="146"
-                    text-anchor="middle"
-                    font-size="12"
-                    font-weight="600"
-                    fill="#0369A1"
-                  >
-                    광교호수
-                  </text>
-
-                  <!-- Walking Trail Loop -->
-                  <path
-                    d="M64 224 L118 174 C132 108, 198 62, 256 64 C346 66, 408 112, 396 168 C384 216, 306 228, 224 216 C168 208, 134 198, 118 174"
-                    fill="none"
-                    stroke="#DC2626"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-dasharray="5 5"
-                  />
-
-                  <!-- Active Coordinate Crosshair -->
-                  <g id="map-crosshair" pointer-events="none">
-                    <line id="crosshair-v" x1="118" y1="16" x2="118" y2="256" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
-                    <line id="crosshair-h" x1="24" y1="174" x2="460" y2="174" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
-                  </g>
-
-                  <!-- Waypoint 4: Entrance -->
-                  <g
-                    class="map-waypoint"
-                    tabindex="0"
-                    role="button"
-                    data-wp-id="gate"
-                    data-x="64"
-                    data-y="224"
-                    data-title="공원 남측 입구"
-                    data-detail="광교중앙역 방면 도보 진입 지점"
-                    aria-label="공원 남측 입구 좌표 64, 224"
-                  >
-                    <circle class="wp-ring" cx="64" cy="224" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
-                    <circle cx="64" cy="224" r="4" fill="#111111" />
-                    <text x="78" y="228" font-size="10" font-weight="600" fill="#111111">공원 입구</text>
-                  </g>
-
-                  <!-- Waypoint 1: Starting Point at the Lake -->
-                  <g
-                    class="map-waypoint"
-                    tabindex="0"
-                    role="button"
-                    data-wp-id="start"
-                    data-x="118"
-                    data-y="174"
-                    data-title="집결 · 출발점 (호수 서편)"
-                    data-detail="09:30 집결 후 산책 코스 출발 위치"
-                    aria-label="집결 출발점 좌표 118, 174"
-                  >
-                    <circle class="wp-ring" cx="118" cy="174" r="13" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
-                    <circle cx="118" cy="174" r="5.5" fill="#DC2626" />
-                    <text x="118" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">출발점</text>
-                  </g>
-
-                  <!-- Waypoint 2: North Trail -->
-                  <g
-                    class="map-waypoint"
-                    tabindex="0"
-                    role="button"
-                    data-wp-id="north"
-                    data-x="256"
-                    data-y="64"
-                    data-title="호수 북측 산책길"
-                    data-detail="완만한 수변 데크 및 휴식 구간"
-                    aria-label="호수 북측 산책길 좌표 256, 64"
-                  >
-                    <circle class="wp-ring" cx="256" cy="64" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
-                    <circle cx="256" cy="64" r="4" fill="#111111" />
-                    <text x="270" y="68" font-size="10" font-weight="600" fill="#111111">수변 데크</text>
-                  </g>
-
-                  <!-- Waypoint 3: East Deck -->
-                  <g
-                    class="map-waypoint"
-                    tabindex="0"
-                    role="button"
-                    data-wp-id="east"
-                    data-x="396"
-                    data-y="168"
-                    data-title="동측 전망 구간"
-                    data-detail="호수 전경 조망 및 반환 코스"
-                    aria-label="동측 전망 구간 좌표 396, 168"
-                  >
-                    <circle class="wp-ring" cx="396" cy="168" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
-                    <circle cx="396" cy="168" r="4" fill="#111111" />
-                    <text x="382" y="172" text-anchor="end" font-size="10" font-weight="600" fill="#111111">전망 구간</text>
-                  </g>
-                </svg>
+                <div class="map-readout">
+                  <div>
+                    <strong id="google-map-place-name">광교호수공원</strong>
+                    <span id="google-map-address"> · Google 지도에서 위치를 확인하세요</span>
+                  </div>
+                </div>
               </div>
 
-              <div class="map-readout">
-                <div>
-                  <strong id="map-selected-title">집결 · 출발점 (호수 서편)</strong>
-                  <span id="map-selected-detail"> · 09:30 집결 후 산책 코스 출발 위치</span>
+              <!-- View 2: Interactive SVG Coordinate Map -->
+              <div id="map-view-svg" hidden>
+                <div class="map-toolbar" style="margin-bottom: 10px;">
+                  <span id="map-cursor-coords" class="map-coords">좌표: (118, 174)</span>
+                  <div class="map-controls">
+                    <button
+                      type="button"
+                      id="map-zoom-btn"
+                      class="map-ctrl-btn"
+                      aria-pressed="false"
+                    >
+                      출발점 확대
+                    </button>
+                    <button
+                      type="button"
+                      id="map-reset-btn"
+                      class="map-ctrl-btn"
+                    >
+                      출발점 선택
+                    </button>
+                  </div>
                 </div>
-                <span id="map-selected-coords" class="map-coords">(118, 174)</span>
+
+                <div class="map-svg-wrap">
+                  <svg
+                    id="lake-coordinate-map"
+                    class="map-svg"
+                    viewBox="0 0 480 280"
+                    role="img"
+                    aria-label="광교호수공원 SVG 좌표 안내도 - 출발점 (118, 174)"
+                  >
+                    <defs>
+                      <pattern id="coord-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17, 17, 17, 0.08)" stroke-width="1" />
+                      </pattern>
+                    </defs>
+
+                    <!-- Coordinate Background & Grid -->
+                    <rect width="480" height="280" fill="#FFFBEB" />
+                    <rect x="24" y="16" width="436" height="240" fill="url(#coord-grid)" stroke="rgba(17, 17, 17, 0.22)" stroke-width="1" />
+
+                    <!-- Axis Coordinate Labels -->
+                    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#3F3F46">
+                      <text x="26" y="268">0</text>
+                      <text x="140" y="268">120</text>
+                      <text x="260" y="268">240</text>
+                      <text x="380" y="268">360</text>
+                      <text x="442" y="268">480</text>
+                      <text x="6" y="24">0</text>
+                      <text x="6" y="140">140</text>
+                      <text x="6" y="254">280</text>
+                    </g>
+
+                    <!-- Park Green Zone -->
+                    <path
+                      d="M36 220 C52 140, 120 42, 240 36 C360 30, 434 92, 444 176 C450 226, 392 246, 310 242 C210 238, 118 248, 36 220 Z"
+                      fill="#FEF08A"
+                      fill-opacity="0.55"
+                      stroke="rgba(17, 17, 17, 0.2)"
+                      stroke-width="1.5"
+                    />
+
+                    <!-- Lake Body (광교호수) -->
+                    <path
+                      d="M124 148 C144 96, 212 72, 286 78 C354 84, 396 122, 386 164 C376 202, 318 214, 246 204 C178 194, 110 186, 124 148 Z"
+                      fill="#E0F2FE"
+                      stroke="#0284C7"
+                      stroke-width="1.5"
+                    />
+                    <text
+                      x="252"
+                      y="146"
+                      text-anchor="middle"
+                      font-size="12"
+                      font-weight="600"
+                      fill="#0369A1"
+                    >
+                      광교호수
+                    </text>
+
+                    <!-- Walking Trail Loop -->
+                    <path
+                      d="M64 224 L118 174 C132 108, 198 62, 256 64 C346 66, 408 112, 396 168 C384 216, 306 228, 224 216 C168 208, 134 198, 118 174"
+                      fill="none"
+                      stroke="#DC2626"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-dasharray="5 5"
+                    />
+
+                    <!-- Active Coordinate Crosshair -->
+                    <g id="map-crosshair" pointer-events="none">
+                      <line id="crosshair-v" x1="118" y1="16" x2="118" y2="256" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
+                      <line id="crosshair-h" x1="24" y1="174" x2="460" y2="174" stroke="rgba(17, 17, 17, 0.28)" stroke-width="1" stroke-dasharray="3 3" />
+                    </g>
+
+                    <!-- Waypoint 4: Entrance -->
+                    <g
+                      class="map-waypoint"
+                      tabindex="0"
+                      role="button"
+                      data-wp-id="gate"
+                      data-x="64"
+                      data-y="224"
+                      data-title="공원 남측 입구"
+                      data-detail="광교중앙역 방면 도보 진입 지점"
+                      aria-label="공원 남측 입구 좌표 64, 224"
+                    >
+                      <circle class="wp-ring" cx="64" cy="224" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                      <circle cx="64" cy="224" r="4" fill="#111111" />
+                      <text x="78" y="228" font-size="10" font-weight="600" fill="#111111">공원 입구</text>
+                    </g>
+
+                    <!-- Waypoint 1: Starting Point at Nearby Cafe -->
+                    <g
+                      class="map-waypoint"
+                      tabindex="0"
+                      role="button"
+                      data-wp-id="start"
+                      data-x="118"
+                      data-y="174"
+                      data-title="만나는 장소 · 호수공원 인근 카페"
+                      data-detail="09:30 집결 후 광교호수공원 산책로 출발"
+                      aria-label="만나는 장소 호수공원 인근 카페 좌표 118, 174"
+                    >
+                      <circle class="wp-ring" cx="118" cy="174" r="13" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+                      <circle cx="118" cy="174" r="5.5" fill="#DC2626" />
+                      <text x="118" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">인근 카페(모임)</text>
+                    </g>
+
+                    <!-- Waypoint 2: North Trail -->
+                    <g
+                      class="map-waypoint"
+                      tabindex="0"
+                      role="button"
+                      data-wp-id="north"
+                      data-x="256"
+                      data-y="64"
+                      data-title="광교호수공원 북측 산책길"
+                      data-detail="완만한 수변 데크 및 휴식 구간"
+                      aria-label="광교호수공원 북측 산책길 좌표 256, 64"
+                    >
+                      <circle class="wp-ring" cx="256" cy="64" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                      <circle cx="256" cy="64" r="4" fill="#111111" />
+                      <text x="270" y="68" font-size="10" font-weight="600" fill="#111111">수변 데크</text>
+                    </g>
+
+                    <!-- Waypoint 3: East Deck -->
+                    <g
+                      class="map-waypoint"
+                      tabindex="0"
+                      role="button"
+                      data-wp-id="east"
+                      data-x="396"
+                      data-y="168"
+                      data-title="동측 전망 구간"
+                      data-detail="호수 전경 조망 및 반환 코스"
+                      aria-label="동측 전망 구간 좌표 396, 168"
+                    >
+                      <circle class="wp-ring" cx="396" cy="168" r="10" fill="#FFFBEB" stroke="#111111" stroke-width="1.5" />
+                      <circle cx="396" cy="168" r="4" fill="#111111" />
+                      <text x="382" y="172" text-anchor="end" font-size="10" font-weight="600" fill="#111111">전망 구간</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="map-readout">
+                  <div>
+                    <strong id="map-selected-title">만나는 장소 · 호수공원 인근 카페</strong>
+                    <span id="map-selected-detail"> · 09:30 집결 후 광교호수공원 산책로 출발</span>
+                  </div>
+                  <span id="map-selected-coords" class="map-coords">(118, 174)</span>
+                </div>
               </div>
 
               <div class="map-panel-meta">
-                <span>경기도 수원시 영통구 광교호수로 57 일원</span>
-                <span>지점을 눌러 좌표와 안내를 확인할 수 있습니다</span>
+                <span>장소: 광교호수공원</span>
+                <span>지도가 안 보이면 '코스 좌표도' 또는 '구글 지도에서 열기'를 이용해 주세요</span>
               </div>
             </div>
           </div>
@@ -1362,6 +1557,464 @@
         }
 
         renderChecklist();
+
+        // Case A: Google Maps Quota Handling (Global Entrypoint)
+        var quotaBannerEl = document.getElementById('gmp-quota-banner');
+        window.addEventListener('gmp-quota-exceeded', function () {
+          if (quotaBannerEl) {
+            quotaBannerEl.classList.add('visible');
+          }
+        });
+        window.gm_authFailure = function () {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+          renderKeylessGoogleMapFallback();
+        };
+        var origConsoleError = console.error;
+        console.error = function () {
+          origConsoleError.apply(console, arguments);
+          var msg = Array.prototype.slice
+            .call(arguments)
+            .map(function (item) {
+              return String(item);
+            })
+            .join(' ');
+          if (
+            msg.indexOf('OverQuotaMapError') !== -1 ||
+            msg.indexOf('QuotaExceededError') !== -1
+          ) {
+            window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+          }
+        };
+
+        // Map Tab Switching (Google Maps vs SVG Coordinate Map)
+        var tabGoogleBtn = document.getElementById('tab-google-map');
+        var tabSvgBtn = document.getElementById('tab-svg-map');
+        var googleMapView = document.getElementById('map-view-google');
+        var svgMapView = document.getElementById('map-view-svg');
+        var googleMapCanvas = document.getElementById('google-map-canvas');
+        var googlePlaceNameEl = document.getElementById('google-map-place-name');
+        var googleAddressEl = document.getElementById('google-map-address');
+
+        function setMapTab(tab) {
+          var isGoogle = tab === 'google';
+          if (tabGoogleBtn) {
+            tabGoogleBtn.setAttribute('aria-pressed', isGoogle ? 'true' : 'false');
+          }
+          if (tabSvgBtn) {
+            tabSvgBtn.setAttribute('aria-pressed', isGoogle ? 'false' : 'true');
+          }
+          if (googleMapView) {
+            googleMapView.hidden = !isGoogle;
+          }
+          if (svgMapView) {
+            svgMapView.hidden = isGoogle;
+          }
+        }
+
+        if (tabGoogleBtn) {
+          tabGoogleBtn.addEventListener('click', function () {
+            setMapTab('google');
+          });
+        }
+        if (tabSvgBtn) {
+          tabSvgBtn.addEventListener('click', function () {
+            setMapTab('svg');
+          });
+        }
+
+        function renderKeylessGoogleMapFallback() {
+          if (!googleMapCanvas) return;
+          googleMapCanvas.innerHTML = '';
+          var iframe = document.createElement('iframe');
+          iframe.className = 'google-map-iframe';
+          iframe.title = '광교호수공원 구글 지도';
+          iframe.loading = 'lazy';
+          iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.src =
+            'https://maps.google.com/maps?q=' +
+            encodeURIComponent('광교호수공원') +
+            '&hl=ko&z=15&output=embed';
+          googleMapCanvas.appendChild(iframe);
+          if (googlePlaceNameEl) {
+            googlePlaceNameEl.textContent = '광교호수공원';
+          }
+          if (googleAddressEl) {
+            googleAddressEl.textContent = ' · Google 지도 보기';
+          }
+        }
+
+        function loadMapsJsBootstrap(apiKey) {
+          if (window.google && window.google.maps && window.google.maps.importLibrary) {
+            return;
+          }
+          (function (g) {
+            var h,
+              a,
+              k,
+              p = 'The Google Maps JavaScript API',
+              c = 'google',
+              l = 'importLibrary',
+              q = '__ib__',
+              m = document,
+              b = window;
+            b = b[c] || (b[c] = {});
+            var d = b.maps || (b.maps = {}),
+              r = new Set(),
+              e = new URLSearchParams(),
+              u = function () {
+                return (
+                  h ||
+                  (h = new Promise(function (f, n) {
+                    a = m.createElement('script');
+                    e.set('libraries', Array.from(r).join(','));
+                    for (k in g) {
+                      if (Object.prototype.hasOwnProperty.call(g, k)) {
+                        e.set(
+                          k.replace(/[A-Z]/g, function (t) {
+                            return '_' + t[0].toLowerCase();
+                          }),
+                          g[k]
+                        );
+                      }
+                    }
+                    e.set('callback', c + '.maps.' + q);
+                    a.src = 'https://maps.' + c + 'apis.com/maps/api/js?' + e;
+                    d[q] = f;
+                    a.onerror = function () {
+                      h = n(new Error(p + ' could not load.'));
+                    };
+                    var nonceEl = m.querySelector('script[nonce]');
+                    a.nonce = nonceEl ? nonceEl.nonce || '' : '';
+                    m.head.appendChild(a);
+                  }))
+                );
+              };
+            if (d[l]) {
+              console.warn(p + ' only loads once. Ignoring:', g);
+            } else {
+              d[l] = function (f) {
+                var args = Array.prototype.slice.call(arguments);
+                r.add(f);
+                return u().then(function () {
+                  return d[l].apply(d, args);
+                });
+              };
+            }
+          })({
+            key: apiKey,
+            v: 'weekly',
+            language: 'ko',
+            region: 'KR',
+          });
+        }
+
+        var heroPhotoFrame = document.getElementById('hero-photo-frame');
+        var heroPhotoAttrEl = document.getElementById('hero-photo-attribution');
+        var heroPhotoIndex = 0;
+
+        function scoreDaytimePhoto(photo, index) {
+          return new Promise(function (resolve) {
+            var settled = false;
+            var done = function (result) {
+              if (settled) return;
+              settled = true;
+              resolve(result);
+            };
+
+            var timer = window.setTimeout(function () {
+              done({ photo: photo, index: index, scored: false, isDaytime: false, score: -index * 0.01 });
+            }, 1400);
+
+            var probeUri = photo.getURI({ maxWidth: 160, maxHeight: 100 });
+            if (!probeUri) {
+              window.clearTimeout(timer);
+              done({ photo: photo, index: index, scored: false, isDaytime: false, score: -1 });
+              return;
+            }
+
+            var probe = new Image();
+            probe.crossOrigin = 'anonymous';
+            probe.onload = function () {
+              window.clearTimeout(timer);
+              try {
+                var size = 24;
+                var canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                var ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  done({ photo: photo, index: index, scored: false, isDaytime: false, score: 0 });
+                  return;
+                }
+                ctx.drawImage(probe, 0, 0, size, size);
+                var data = ctx.getImageData(0, 0, size, size).data;
+                var totalPixels = size * size;
+                var topPixels = size * 10;
+                var lumaSum = 0;
+                var topLumaSum = 0;
+                var darkCount = 0;
+                var brightCount = 0;
+
+                for (var p = 0; p < totalPixels; p += 1) {
+                  var offset = p * 4;
+                  var luma =
+                    (0.299 * data[offset] +
+                      0.587 * data[offset + 1] +
+                      0.114 * data[offset + 2]) /
+                    255;
+                  lumaSum += luma;
+                  if (p < topPixels) {
+                    topLumaSum += luma;
+                  }
+                  if (luma < 0.22) {
+                    darkCount += 1;
+                  } else if (luma > 0.45) {
+                    brightCount += 1;
+                  }
+                }
+
+                var meanLuma = lumaSum / totalPixels;
+                var topLuma = topLumaSum / topPixels;
+                var darkRatio = darkCount / totalPixels;
+                var brightRatio = brightCount / totalPixels;
+                var landscapeBonus =
+                  photo.widthPx && photo.heightPx && photo.widthPx >= photo.heightPx
+                    ? 0.25
+                    : 0;
+
+                var isDaytime =
+                  topLuma >= 0.36 && meanLuma >= 0.34 && darkRatio < 0.42;
+                var score =
+                  topLuma * 1.8 +
+                  meanLuma * 1.2 +
+                  brightRatio * 0.8 -
+                  darkRatio * 1.6 +
+                  landscapeBonus;
+
+                done({
+                  photo: photo,
+                  index: index,
+                  scored: true,
+                  isDaytime: isDaytime,
+                  score: score,
+                });
+              } catch (err) {
+                done({ photo: photo, index: index, scored: false, isDaytime: false, score: 0 });
+              }
+            };
+            probe.onerror = function () {
+              window.clearTimeout(timer);
+              done({ photo: photo, index: index, scored: false, isDaytime: false, score: 0 });
+            };
+            probe.src = probeUri;
+          });
+        }
+
+        function renderHeroPlacePhoto(photos, placeTitle) {
+          if (!heroPhotoFrame || !photos || !photos.length) return;
+          var list = photos.slice(0, 6);
+          var currentIndex = heroPhotoIndex % list.length;
+          var photo = list[currentIndex];
+          var uri = photo.getURI({ maxWidth: 960, maxHeight: 600 });
+          if (!uri) return;
+
+          var img = document.createElement('img');
+          img.alt = (placeTitle || '광교호수공원') + ' 낮 전경 실물 사진';
+          img.loading = 'eager';
+          img.onload = function () {
+            heroPhotoFrame.innerHTML = '';
+            heroPhotoFrame.appendChild(img);
+
+            if (list.length > 1) {
+              var nextBtn = document.createElement('button');
+              nextBtn.type = 'button';
+              nextBtn.className = 'hero-photo-next';
+              nextBtn.textContent =
+                '사진 ' + (currentIndex + 1) + ' / ' + list.length + ' · 다음';
+              nextBtn.addEventListener('click', function () {
+                heroPhotoIndex = (currentIndex + 1) % list.length;
+                renderHeroPlacePhoto(list, placeTitle);
+              });
+              heroPhotoFrame.appendChild(nextBtn);
+            }
+
+            if (heroPhotoAttrEl) {
+              heroPhotoAttrEl.innerHTML = '';
+              if (
+                photo.authorAttributions &&
+                photo.authorAttributions.length > 0
+              ) {
+                var attr = photo.authorAttributions[0];
+                var prefix = document.createTextNode('사진: ');
+                heroPhotoAttrEl.appendChild(prefix);
+                var link = document.createElement('a');
+                link.textContent = attr.displayName || 'Google 지도';
+                if (attr.uri) {
+                  link.href = attr.uri;
+                  link.target = '_blank';
+                  link.rel = 'noopener noreferrer';
+                }
+                heroPhotoAttrEl.appendChild(link);
+              } else {
+                heroPhotoAttrEl.textContent = '09:30 ~ 16:00';
+              }
+            }
+          };
+          img.src = uri;
+        }
+
+        async function selectAndRenderDaytimePhotos(rawPhotos, placeTitle) {
+          if (!rawPhotos || !rawPhotos.length) return;
+          var candidates = rawPhotos.slice(0, 10);
+          var results = await Promise.all(
+            candidates.map(function (photo, idx) {
+              return scoreDaytimePhoto(photo, idx);
+            })
+          );
+
+          var scoredList = results.filter(function (item) {
+            return item.scored;
+          });
+          var daytimeList = scoredList.filter(function (item) {
+            return item.isDaytime;
+          });
+
+          var ordered;
+          if (daytimeList.length > 0) {
+            daytimeList.sort(function (a, b) {
+              return b.score - a.score;
+            });
+            ordered = daytimeList.map(function (item) {
+              return item.photo;
+            });
+          } else if (scoredList.length > 0) {
+            scoredList.sort(function (a, b) {
+              return b.score - a.score;
+            });
+            ordered = scoredList.map(function (item) {
+              return item.photo;
+            });
+          } else {
+            ordered =
+              candidates.length > 1
+                ? candidates.slice(1).concat([candidates[0]])
+                : candidates;
+          }
+
+          heroPhotoIndex = 0;
+          renderHeroPlacePhoto(ordered, placeTitle);
+        }
+
+        async function initGoogleMap() {
+          if (!googleMapCanvas) return;
+          var mapsApiKey = '%VITE_GOOGLE_MAPS_API_KEY%';
+          var hasInjectedKey =
+            Boolean(mapsApiKey) && mapsApiKey.charAt(0) !== '%';
+
+          if (!hasInjectedKey) {
+            renderKeylessGoogleMapFallback();
+            return;
+          }
+
+          try {
+            loadMapsJsBootstrap(mapsApiKey);
+            var mapsLib = await google.maps.importLibrary('maps');
+            var placesLib = await google.maps.importLibrary('places');
+            var markerLib = await google.maps.importLibrary('marker');
+
+            var Map = mapsLib.Map;
+            var InfoWindow = mapsLib.InfoWindow;
+            var Place = placesLib.Place;
+            var AdvancedMarkerElement = markerLib.AdvancedMarkerElement;
+
+            var searchResult = await Place.searchByText({
+              textQuery: '광교호수공원',
+              fields: ['displayName', 'formattedAddress', 'location', 'photos'],
+              language: 'ko',
+              region: 'KR',
+              maxResultCount: 1,
+              internalUsageAttributionIds: ['gmp_mcp_codeassist_v1_aistudio'],
+            });
+
+            var places = searchResult && searchResult.places ? searchResult.places : [];
+            var target = places[0];
+            if (!target || !target.location) {
+              renderKeylessGoogleMapFallback();
+              return;
+            }
+
+            var placeTitle = target.displayName || '광교호수공원';
+            var placeAddr = target.formattedAddress || '';
+
+            if (target.photos && target.photos.length > 0) {
+              void selectAndRenderDaytimePhotos(target.photos, placeTitle);
+            }
+
+            googleMapCanvas.innerHTML = '';
+            var map = new Map(googleMapCanvas, {
+              center: target.location,
+              zoom: 15,
+              mapId: 'DEMO_MAP_ID',
+              gestureHandling: 'cooperative',
+              mapTypeControl: false,
+              internalUsageAttributionIds: ['gmp_mcp_codeassist_v1_aistudio'],
+            });
+
+            if (googlePlaceNameEl) {
+              googlePlaceNameEl.textContent = placeTitle;
+            }
+            if (googleAddressEl) {
+              googleAddressEl.textContent = placeAddr
+                ? ' · ' + placeAddr
+                : ' · 09:30 집결 예정';
+            }
+
+            var marker = new AdvancedMarkerElement({
+              map: map,
+              position: target.location,
+              title: placeTitle,
+            });
+
+            var infoWindow = new InfoWindow();
+            var infoContent = document.createElement('div');
+            infoContent.style.fontFamily = 'inherit';
+            infoContent.style.fontSize = '13px';
+            infoContent.style.lineHeight = '1.45';
+            infoContent.style.color = '#111111';
+
+            var strongTitle = document.createElement('strong');
+            strongTitle.textContent = placeTitle;
+            infoContent.appendChild(strongTitle);
+
+            if (placeAddr) {
+              var addrLine = document.createElement('div');
+              addrLine.style.marginTop = '4px';
+              addrLine.style.color = '#3f3f46';
+              addrLine.textContent = placeAddr;
+              infoContent.appendChild(addrLine);
+            }
+
+            infoWindow.setContent(infoContent);
+            infoWindow.open({ map: map, anchor: marker, shouldFocus: false });
+
+            marker.addListener('click', function () {
+              infoWindow.open({ map: map, anchor: marker, shouldFocus: false });
+            });
+          } catch (err) {
+            var errMsg = String(err || '');
+            if (
+              errMsg.indexOf('RESOURCE_EXHAUSTED') !== -1 ||
+              errMsg.indexOf('OVER_QUERY_LIMIT') !== -1 ||
+              errMsg.indexOf('Quota') !== -1
+            ) {
+              window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+            }
+            renderKeylessGoogleMapFallback();
+          }
+        }
+
+        initGoogleMap();
 
         // Interactive SVG Coordinate Map
         var mapSvg = document.getElementById('lake-coordinate-map');
